@@ -1,0 +1,21 @@
+# Local Netlify folder
+.netlify
+
+# Dependencies and build output
+node_modules
+dist
+
+# Generated route tree
+src/routeTree.gen.ts
+
+# Environment variables
+.env
+.env.*
+
+# Python caches
+__pycache__
+*.pyc
+
+# Logs and OS files
+*.log
+.DS_Store

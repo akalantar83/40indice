@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { Building2, Check, ChevronDown, Map, MapPin, Search, type LucideIcon } from 'lucide-react'
+import { Building2, Check, ChevronDown, Map as MapIcon, MapPin, Search, type LucideIcon } from 'lucide-react'
 import { getCity, getDistrict, listCities, listDistricts } from '../lib/atlas.functions'
 import { initial } from '../lib/initial'
 import { normalize, number, type Area, type City, type Entry } from '../lib/indicators'
@@ -109,7 +109,7 @@ export function SearchPanel({area,select}:{area:Area; select:(area:Area)=>void})
   }
   return <section className="search-area" aria-label="جست‌وجوی محدوده">
     <div className="filters">
-      <Picker label="استان" icon={Map} value={{id:province,name:province}} options={provinces} disabled={pending}
+      <Picker label="استان" icon={MapIcon} value={{id:province,name:province}} options={provinces} disabled={pending}
         onChange={name=>{if(name!==province){setProvince(name);changeCity('')}}}/>
       <Picker label="شهر" icon={Building2} value={city??{name:'انتخاب شهر',id:''}} options={visibleCities} disabled={pending} onChange={id=>{if(id!==cityId)changeCity(id)}}/>
       <Picker label="محله" icon={MapPin} value={!city?{id:'',name:'انتخاب محله'}:options.find(option=>option.id===String(entryId))??options[0]}

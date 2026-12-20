@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+command = "pnpm build"
+publish = "dist/client"
+
+[build.environment]
+NODE_VERSION = "24"
+
+[database.migrations]
+path = "netlify/database/migrations"
+
+[dev]
+framework = "#custom"
+command = "pnpm dev"
+targetPort = 3000
